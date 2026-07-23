@@ -8,7 +8,7 @@ readonly class Emitente
         public string $CNPJ = '',
         public string $CPF = '',
         public string $xNome = '',
-        public ?EnderecoEmitente $enderNac = null,
+        public EnderecoEmitente $enderNac = new EnderecoEmitente(),
         public string $fone = '',
         public string $email = '',
     ) {}

@@ -20,8 +20,8 @@ readonly class InfNFSe
         public string $cStat = '',
         public string $dhProc = '',
         public string $nDFSe = '',
-        public ?Emitente $emit = null,
-        public ?ValoresNFSe $valores = null,
-        public ?Dps $DPS = null,
+        public Emitente $emit = new Emitente(),
+        public ValoresNFSe $valores = new ValoresNFSe(),
+        public Dps $DPS = new Dps(),
     ) {}
 }

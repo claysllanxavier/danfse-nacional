@@ -5,7 +5,7 @@ namespace DanfseNacional\Dto;
 readonly class NFSe
 {
     public function __construct(
-        public ?InfNFSe $infNFSe = null,
+        public InfNFSe $infNFSe = new InfNFSe(),
         public string $versao = '',
     ) {}
 }

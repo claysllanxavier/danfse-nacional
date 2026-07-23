@@ -7,7 +7,7 @@ readonly class Prestador
     public function __construct(
         public string $CNPJ = '',
         public string $CPF = '',
-        public ?RegTrib $regTrib = null,
+        public RegTrib $regTrib = new RegTrib(),
         public string $fone = '',
         public string $email = '',
     ) {}
