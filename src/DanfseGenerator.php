@@ -42,7 +42,7 @@ class DanfseGenerator
     public function parseXml(string $xml): NFSe
     {
         $converter = new XmlToArray();
-        $array = $converter->convert($xml);
+        $array = $this->withoutEmptyValues($converter->convert($xml));
 
         $mapper = (new MapperBuilder())
             ->allowSuperfluousKeys()
@@ -50,6 +50,29 @@ class DanfseGenerator
             ->mapper();
 
         return $mapper->map(NFSe::class, $array);
+    }
+
+    /**
+     * Elementos vazios do XML (ex.: `<tribFed/>`) chegam como string vazia, que o mapper não aceita
+     * em propriedade de objeto. Todo parâmetro dos DTOs tem valor padrão, então descartar a chave
+     * dá o mesmo resultado para texto e deixa o padrão valer para os objetos.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withoutEmptyValues(array $data): array
+    {
+        $result = [];
+
+        foreach ($data as $key => $value) {
+            if ($value === '') {
+                continue;
+            }
+
+            $result[$key] = is_array($value) ? $this->withoutEmptyValues($value) : $value;
+        }
+
+        return $result;
     }
 
     /**

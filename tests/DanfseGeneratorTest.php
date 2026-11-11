@@ -19,6 +19,45 @@ class DanfseGeneratorTest extends TestCase
         $this->assertNotFalse($this->realXml, "real_nfse.xml não encontrado em $path");
     }
 
+    public function test_empty_container_elements_use_the_dto_defaults(): void
+    {
+        $xml = preg_replace('#<tribFed>.*?</tribFed>#s', '<tribFed/>', $this->realXml);
+        $xml = preg_replace('#<totTrib>.*?</totTrib>#s', '<totTrib></totTrib>', $xml);
+        $this->assertStringContainsString('<tribFed/>', $xml);
+
+        $nfse = (new DanfseGenerator())->parseXml($xml);
+        $trib = $nfse->infNFSe->DPS->infDPS->valores->trib;
+
+        $this->assertNull($trib->tribFed);
+        $this->assertSame('', $trib->totTrib->pTotTrib?->pTotTribFed ?? '');
+        $this->assertSame('1', $trib->tribMun->tribISSQN);
+    }
+
+    public function test_generate_pdf_with_empty_container_elements(): void
+    {
+        $xml = preg_replace('#<tribFed>.*?</tribFed>#s', '<tribFed/>', $this->realXml);
+
+        $pdf = (new DanfseGenerator())->generateFromXml($xml);
+
+        $this->assertStringStartsWith('%PDF', $pdf);
+    }
+
+    public function test_info_compl_without_x_inf_comp_is_mapped(): void
+    {
+        $xml = preg_replace('#<infoCompl>.*?</infoCompl>#s', '<infoCompl><docRef>OS 159215</docRef></infoCompl>', $this->realXml, -1, $replaced);
+        if ($replaced === 0) {
+            $xml = str_replace('</serv>', '<infoCompl><docRef>OS 159215</docRef></infoCompl></serv>', $this->realXml);
+        }
+        $this->assertStringContainsString('<docRef>OS 159215</docRef>', $xml);
+
+        $nfse = (new DanfseGenerator())->parseXml($xml);
+        $infoCompl = $nfse->infNFSe->DPS->infDPS->serv->infoCompl;
+
+        $this->assertSame('OS 159215', $infoCompl->docRef);
+        $this->assertSame('', $infoCompl->xInfComp);
+        $this->assertStringStartsWith('%PDF', (new DanfseGenerator())->generateFromXml($xml));
+    }
+
     public function test_parse_xml_returns_nfse_dto(): void
     {
         $generator = new DanfseGenerator();
