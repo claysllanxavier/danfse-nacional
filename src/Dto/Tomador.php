@@ -7,6 +7,7 @@ readonly class Tomador
     public function __construct(
         public string $CNPJ = '',
         public string $CPF = '',
+        public string $NIF = '',
         public string $IM = '',
         public string $xNome = '',
         public ?Endereco $end = null,
@@ -16,6 +17,6 @@ readonly class Tomador
 
     public function documento(): string
     {
-        return $this->CNPJ ?: $this->CPF;
+        return $this->CNPJ ?: $this->CPF ?: $this->NIF;
     }
 }

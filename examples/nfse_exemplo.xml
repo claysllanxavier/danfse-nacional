@@ -8,6 +8,7 @@
         <xLocIncid>Niterói</xLocIncid>
         <xTribNac>Desenvolvimento e licenciamento de programas de computador customizáveis.</xTribNac>
         <xTribMun>Desenvolvimento e licenciamento de programas de computador customizáveis.</xTribMun>
+        <xNBS>Serviços de desenvolvimento de software sob encomenda</xNBS>
         <verAplic>EXEMPLO_1.0.0</verAplic>
         <ambGer>1</ambGer>
         <tpEmis>1</tpEmis>
@@ -17,6 +18,7 @@
         <nDFSe>9900001</nDFSe>
         <emit>
             <CNPJ>11222333000181</CNPJ>
+            <IM>123456</IM>
             <xNome>EMPRESA EXEMPLO DESENVOLVIMENTO LTDA</xNome>
             <enderNac>
                 <xLgr>Rua Visconde do Rio Branco</xLgr>
@@ -30,8 +32,46 @@
             <email>financeiro@example.org</email>
         </emit>
         <valores>
+            <vBC>1350.00</vBC>
+            <pAliqAplic>2.00</pAliqAplic>
+            <vISSQN>27.00</vISSQN>
+            <vTotalRet>52.50</vTotalRet>
             <vLiq>1292.75</vLiq>
         </valores>
+        <IBSCBS>
+            <cLocalidadeIncid>3303302</cLocalidadeIncid>
+            <xLocalidadeIncid>Niterói</xLocalidadeIncid>
+            <valores>
+                <vBC>1350.00</vBC>
+                <uf>
+                    <pIBSUF>0.10</pIBSUF>
+                    <pAliqEfetUF>0.10</pAliqEfetUF>
+                </uf>
+                <mun>
+                    <pIBSMun>0.00</pIBSMun>
+                    <pAliqEfetMun>0.00</pAliqEfetMun>
+                </mun>
+                <fed>
+                    <pCBS>0.90</pCBS>
+                    <pAliqEfetCBS>0.90</pAliqEfetCBS>
+                </fed>
+            </valores>
+            <totCIBS>
+                <vTotNF>1306.25</vTotNF>
+                <gIBS>
+                    <vIBSTot>1.35</vIBSTot>
+                    <gIBSUFTot>
+                        <vIBSUF>1.35</vIBSUF>
+                    </gIBSUFTot>
+                    <gIBSMunTot>
+                        <vIBSMun>0.00</vIBSMun>
+                    </gIBSMunTot>
+                </gIBS>
+                <gCBS>
+                    <vCBS>12.15</vCBS>
+                </gCBS>
+            </totCIBS>
+        </IBSCBS>
         <DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
             <infDPS Id="DPS330330211222333000181202601000000000000005">
                 <tpAmb>1</tpAmb>
@@ -91,6 +131,7 @@
                         <cTribNac>010700</cTribNac>
                         <cTribMun>007</cTribMun>
                         <xDescServ>Desenvolvimento de sistema de gestão empresarial - Contrato #2026-001</xDescServ>
+                        <cNBS>115022000</cNBS>
                     </cServ>
                     <infoCompl>
                         <xInfComp>Referente ao contrato de prestação de serviços nº 2026-001, firmado em 02/01/2026. Pagamento conforme cronograma acordado. Pedido de compra: PC-00123.</xInfComp>
@@ -132,6 +173,19 @@
                         </totTrib>
                     </trib>
                 </valores>
+                <IBSCBS>
+                    <finNFSe>0</finNFSe>
+                    <cIndOp>100301</cIndOp>
+                    <indDest>0</indDest>
+                    <valores>
+                        <trib>
+                            <gIBSCBS>
+                                <CST>000</CST>
+                                <cClassTrib>000001</cClassTrib>
+                            </gIBSCBS>
+                        </trib>
+                    </valores>
+                </IBSCBS>
             </infDPS>
         </DPS>
     </infNFSe>

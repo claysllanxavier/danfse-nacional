@@ -14,10 +14,12 @@ readonly class InfDPS
         public string $dCompet = '',
         public string $tpEmit = '',
         public string $cLocEmi = '',
+        public ?Substituicao $subst = null,
         public Prestador $prest = new Prestador(),
         public ?Tomador $toma = null,
         public ?Intermediario $interm = null,
         public Servico $serv = new Servico(),
         public Valores $valores = new Valores(),
+        public ?IbsCbsDps $IBSCBS = null,
     ) {}
 }

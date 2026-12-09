@@ -141,31 +141,39 @@ class DanfseGeneratorTest extends TestCase
         // Chave de acesso (sem prefixo NFS)
         $this->assertSame('3303302112233450000195000000000000100000000001', $data['chave_acesso']);
 
-        // Emitente
+        // Emitente (NT 008: "Município / Sigla UF" e "Código IBGE / CEP" em campos separados)
         $this->assertSame('11.222.333/0001-81', $data['emitente']['cnpj_cpf']);
+        $this->assertSame('123456', $data['emitente']['im']);
         $this->assertSame('EMPRESA EXEMPLO DESENVOLVIMENTO LTDA', $data['emitente']['nome']);
-        $this->assertSame('Niterói - RJ', $data['emitente']['municipio']);
-        $this->assertSame('24020-005', $data['emitente']['cep']);
+        $this->assertSame('Niterói / RJ', $data['emitente']['municipio']);
+        $this->assertSame('3303302 / 24.020-005', $data['emitente']['ibge_cep']);
 
         // Tomador
         $this->assertSame('91.712.343/0001-34', $data['tomador']['cnpj_cpf']);
         $this->assertSame('CLIENTE FICTICIO COMERCIO S.A.', $data['tomador']['nome']);
+        $this->assertSame('São Paulo / SP', $data['tomador']['municipio']);
+        $this->assertSame('3550308 / 01.310-100', $data['tomador']['ibge_cep']);
 
         // Serviço
-        $this->assertSame('01.07.00', $data['servico']['codigo_trib_nacional']);
+        $this->assertSame('01.07.00 / 007', $data['servico']['codigo_trib']);
+        $this->assertSame('1.1502.20.00', $data['servico']['nbs']);
+        $this->assertSame('Niterói / RJ / BR', $data['servico']['local_prestacao']);
 
         // Totais
         $this->assertSame('R$ 1.500,00', $data['totais']['valor_servico']);
         $this->assertSame('R$ 1.292,75', $data['totais']['valor_liquido']);
+        $this->assertSame('R$ 13,50', $data['totais']['total_ibscbs']);
+        $this->assertSame('R$ 1.306,25', $data['totais']['valor_liquido_ibscbs']);
 
         // Ambiente
         $this->assertSame(1, $data['ambiente']);
+        $this->assertSame('Tipo de Ambiente: Produção', $data['cabecalho']['tipo_ambiente']);
 
         // Tributação municipal
         $this->assertSame('Operação Tributável', $data['tributacao_municipal']['tributacao_issqn']);
         $this->assertSame('Retido pelo Tomador', $data['tributacao_municipal']['retencao_issqn']);
         $this->assertSame('Sociedade de Profissionais', $data['tributacao_municipal']['regime_especial']);
-        $this->assertSame('Niterói', $data['tributacao_municipal']['municipio_incidencia']);
+        $this->assertSame('Niterói / RJ / BR', $data['tributacao_municipal']['incidencia']);
 
         // Emitente: Simples Nacional
         $this->assertSame(

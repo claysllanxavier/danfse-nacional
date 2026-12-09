@@ -8,5 +8,6 @@ readonly class Valores
         public VServPrest $vServPrest = new VServPrest(),
         public Tributacao $trib = new Tributacao(),
         public string|array $vDescCondIncond = '',
+        public ?DedRed $vDedRed = null,
     ) {}
 }

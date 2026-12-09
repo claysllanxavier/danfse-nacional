@@ -12,6 +12,7 @@ readonly class InfoCompl
         public string $idDocTec = '',
         public string $docRef = '',
         public string $xPed = '',
+        public ?ItemPedido $gItemPed = null,
         public string $xInfComp = '',
     ) {}
 }

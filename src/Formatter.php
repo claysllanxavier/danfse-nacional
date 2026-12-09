@@ -123,4 +123,64 @@ class Formatter
 
         return mb_substr($value, 0, $limit) . $end;
     }
+
+    /**
+     * Percentual com duas casas e o sinal (ex.: 5 vira 5,00%). Vazio vira traço.
+     */
+    public function percent(string $value): string
+    {
+        if ($value === '' || $value === '-') {
+            return '-';
+        }
+
+        return number_format((float) $value, 2, ',', '.') . '%';
+    }
+
+    /**
+     * CEP no padrão da NT 008 (nn.nnn-nnn), usado junto ao código IBGE.
+     */
+    public function cepNt(string $value): string
+    {
+        if ($value === '' || $value === '-') {
+            return '-';
+        }
+
+        $value = preg_replace('/\D/', '', $value);
+
+        if (strlen($value) === 8) {
+            return preg_replace('/(\d{2})(\d{3})(\d{3})/', '$1.$2-$3', $value);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Código da NBS no padrão n.nnnn.nn.nn.
+     */
+    public function nbs(string $value): string
+    {
+        if ($value === '' || $value === '-') {
+            return '-';
+        }
+
+        $value = preg_replace('/\D/', '', $value);
+
+        if (strlen($value) === 9) {
+            return preg_replace('/(\d)(\d{4})(\d{2})(\d{2})/', '$1.$2.$3.$4', $value);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Corta o texto em $max caracteres, terminando em reticências (...) quando excede.
+     */
+    public function truncate(string $value, int $max): string
+    {
+        if (mb_strlen($value) <= $max) {
+            return $value;
+        }
+
+        return mb_substr($value, 0, $max - 3) . '...';
+    }
 }

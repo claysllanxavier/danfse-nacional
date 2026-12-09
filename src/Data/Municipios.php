@@ -5591,4 +5591,14 @@ final class Municipios
         $m    = self::MAP[$code] ?? null;
         return $m !== null ? $m['nome'] . ' - ' . $m['uf'] : (string) $cMun;
     }
+
+    public static function name(string|int $cMun): string
+    {
+        return self::MAP[(int) $cMun]['nome'] ?? '';
+    }
+
+    public static function uf(string|int $cMun): string
+    {
+        return self::MAP[(int) $cMun]['uf'] ?? '';
+    }
 }

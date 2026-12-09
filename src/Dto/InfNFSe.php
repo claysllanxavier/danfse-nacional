@@ -13,6 +13,7 @@ readonly class InfNFSe
         public string $xLocIncid = '',
         public string $xTribNac = '',
         public string $xTribMun = '',
+        public string $xNBS = '',
         public string $verAplic = '',
         public string $ambGer = '',
         public string $tpEmis = '',
@@ -21,7 +22,9 @@ readonly class InfNFSe
         public string $dhProc = '',
         public string $nDFSe = '',
         public Emitente $emit = new Emitente(),
+        public string $xOutInf = '',
         public ValoresNFSe $valores = new ValoresNFSe(),
+        public ?IbsCbsNfse $IBSCBS = null,
         public Dps $DPS = new Dps(),
     ) {}
 }

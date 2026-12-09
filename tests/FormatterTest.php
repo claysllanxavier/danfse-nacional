@@ -83,4 +83,29 @@ class FormatterTest extends TestCase
         $this->assertSame('-', $this->fmt->currency(''));
         $this->assertSame('-', $this->fmt->codTribNacional(''));
     }
+
+    public function test_percent_formatting(): void
+    {
+        $this->assertSame('5,00%', $this->fmt->percent('5'));
+        $this->assertSame('0,10%', $this->fmt->percent('0.10'));
+        $this->assertSame('-', $this->fmt->percent(''));
+    }
+
+    public function test_cep_nt_formatting(): void
+    {
+        $this->assertSame('24.020-085', $this->fmt->cepNt('24020085'));
+        $this->assertSame('-', $this->fmt->cepNt(''));
+    }
+
+    public function test_nbs_formatting(): void
+    {
+        $this->assertSame('1.1502.20.00', $this->fmt->nbs('115022000'));
+        $this->assertSame('-', $this->fmt->nbs(''));
+    }
+
+    public function test_truncate_ends_with_ellipsis_within_the_limit(): void
+    {
+        $this->assertSame('abcdefg...', $this->fmt->truncate('abcdefghijklmnop', 10));
+        $this->assertSame('abc', $this->fmt->truncate('abc', 10));
+    }
 }
